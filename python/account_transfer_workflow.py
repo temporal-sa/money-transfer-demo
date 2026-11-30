@@ -77,7 +77,7 @@ class AccountTransferWorkflow:
         )
 
     async def updateProgress(
-        self, progress: int, sleep: int, transferState: Optional[str] = "running"
+        self, progress: int, sleep: int, transferState: str = "running"
     ) -> None:
         if sleep > 0:
             await asyncio.sleep(sleep)
