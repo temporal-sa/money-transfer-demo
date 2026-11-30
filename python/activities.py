@@ -15,7 +15,7 @@ class AccountTransferActivities:
 
     retry_policy = RetryPolicy(initial_interval=timedelta(seconds=1), backoff_coefficient=2, maximum_interval=timedelta(seconds=30))
 
-    async def simulate_external_operation_ms(self, ms: int):
+    async def simulate_external_operation_ms(self, ms: float):
         try:
             await asyncio.sleep(ms / 1000)
         except InterruptedError as e:

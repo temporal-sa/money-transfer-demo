@@ -24,10 +24,10 @@ class ActivityInput:
 
 @dataclass
 class TransferOutput:
-    def __init__(self, depositResponse: str) -> None:
+    def __init__(self, depositResponse: DepositResponse) -> None:
         self.depositResponse = depositResponse
 
-    depositResponse: str
+    depositResponse: DepositResponse
 
 @dataclass
 class TransferStatus:
