@@ -6,9 +6,9 @@ import os
 import temporalio.converter
 from temporalio.client import (
     Client,
-    ClientConfig,
-    TLSConfig,
+    ClientConnectConfig,
 )
+from temporalio.service import TLSConfig
 from temporalio.worker import Worker
 
 from account_transfer_workflow import AccountTransferWorkflow
@@ -24,7 +24,7 @@ async def build_client():
     apiKey = os.getenv("TEMPORAL_API_KEY", "")
     encryptPayloads = True if os.getenv("ENCRYPT_PAYLOADS", "").lower() == "true" else False
 
-    config = ClientConfig(
+    config = ClientConnectConfig(
         target_host=address,
         namespace=namespace,
     )

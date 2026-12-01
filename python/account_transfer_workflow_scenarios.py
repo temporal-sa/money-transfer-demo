@@ -100,7 +100,7 @@ class AccountTransferWorkflowScenarios:
         return TransferOutput(DepositResponse(self.depositResponse.get_chargeId()))
 
     @workflow.signal(name="approveTransfer")
-    def approveTransferSignal(self) -> str:
+    def approveTransferSignal(self) -> None:
         workflow.logger.info(f"Approve Signal Received")
         if self.transferState == "waiting":
             self.approved = True
@@ -116,7 +116,7 @@ class AccountTransferWorkflowScenarios:
     # TODO: Implement Validator
     def approveTransferUpdateValidator(self) -> None:
         workflow.logger.info(f"Approve Update Received: Validating")
-        if approved:
+        if self.approved:
             # TODO: Validate this is the right error to throw
             raise ApplicationError(f"Validation Failed: Transfer already approved")
         if self.transferState != "waiting":
