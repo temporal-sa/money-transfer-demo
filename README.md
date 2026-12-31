@@ -1,4 +1,10 @@
 # Money Transfer 
+
+> [!IMPORTANT]
+> **This demo is retired.** Use the [Banking Money Transfer demo](https://github.com/temporal-sa/temporal-demo-banking-app-money-transfer) instead. It runs the same six scenarios in all 8 languages, in the browser or with the Worker in your IDE, and is hosted at https://banking-app.tmprl-demo.cloud. To present it, follow its [RUNBOOK](https://github.com/temporal-sa/temporal-demo-banking-app-money-transfer/blob/main/RUNBOOK.md).
+>
+> This repo stays here for reference and will be archived. It gets no more updates.
+
 Demonstrates a simple Money Transfer in Temporal implemented in different languages. 
 
 The workflow is designed so that the "Happy Path" is one workflow and all other scenarios are implemented using a Dyanmic Workflow.
